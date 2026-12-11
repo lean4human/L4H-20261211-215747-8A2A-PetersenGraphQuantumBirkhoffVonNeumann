@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215747-8A2A-PetersenGraphQuantumBirkhoffVonNeumann",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Gamma$ be the Petersen graph. Prove or disprove the conjecture\n$$\n\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)}) \\subsetneq \\mathcal{M}^{(\\Gamma)}.\n$$\nExplicitly, for every internal size $s\\ge 1$ the level $\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s$ is contained in $\\mathcal{M}^{(\\Gamma)}_s$, and for some internal size $s\\ge 1$ there exists $X\\in\\mathcal{M}^{(\\Gamma)}_s$ with $X\\notin\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s$.",
+          "title": "La Piana’s quantum Birkhoff–von Neumann conjecture for the Petersen graph",
+          "value": "Determines whether all graph quantum magic squares on the Petersen graph arise from matrix convex combinations of its graph quantum permutation matrices."
+        },
+        "zh": {
+          "statement": "设 $\\Gamma$ 为 Petersen 图。证明或否证以下猜想。\n$$\n\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)}) \\subsetneq \\mathcal{M}^{(\\Gamma)}.\n$$\n具体而言，对每个内部阶数 $s\\ge 1$，都有 $\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s\\subseteq\\mathcal{M}^{(\\Gamma)}_s$，并且存在某个内部阶数 $s\\ge 1$ 及一个 $X\\in\\mathcal{M}^{(\\Gamma)}_s$，使得 $X\\notin\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s$。",
+          "title": "La Piana 关于 Petersen 图的量子 Birkhoff–von Neumann 猜想",
+          "value": "判定 Petersen 图的每个图量子幻方能否由该图的图量子置换矩阵作矩阵凸组合得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesca La Piana"
+        ],
+        "locator": "Section Four, subsection One, page twenty, where the Petersen graph is named in the discussion of Question One dot Three on page three.",
+        "path": "README.md",
+        "prior_credit": "Francesca La Piana posed the graph question and named the Petersen graph as a candidate. Simon Schmidt proved that the Petersen graph has no quantum symmetry.",
+        "revision": "12ba5c02f5ce3148a75c0c612bd0858177b6af59",
+        "sha256": "52a1538d1ee9ff7ab0a319dbe08547f7b5ef4c6c5f74bea8e36406e855b84d5d"
+      },
+      "state": "preparing",
+      "target_digest": "187bb53b5b54c6145790c4d6dc65914b205fda7bae2fad7188e4f7c92dc1f29c"
+    }
+  }
 }
