@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A vertex has no loop because both within-type steps are nonzero. A pair of different types is adjacent at the same residue, giving each vertex three neighbors.",
+      "clause": "petersen-graph",
+      "conclusion": "Allowing each step in both orientations and pairing opposite vertex types at equal residues gives exactly the undirected Petersen graph.",
+      "definitions": "Two five-element vertex sets give the outer and inner rings. Equal Boolean coordinates use steps one and two respectively, and the remaining edges are the equal-residue spokes.",
+      "dependencies": "Finite residues and Boolean equality suffice for the adjacency definition. The graph has the usual disjoint-pair realization on two-element subsets of a five-element set.",
+      "hypotheses": "The residue addition in the adjacency definition is modulo five. Distinct vertex types are adjacent precisely when their residues agree.",
+      "nonvacuity": "The five outer edges, five inner edges and five spokes give a nonempty graph on ten vertices.",
+      "quantifiers": "The graph is fixed by the statement. The relation is defined for every ordered pair of its ten vertices.",
+      "scope_and_credit": "La Piana names the Petersen graph on page twenty. The outer-cycle, inner-cycle and spokes description fixes that candidate in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one is the scalar level and size zero is excluded by the positivity condition in Definition Three dot Two.",
+      "clause": "positive-complex-levels",
+      "conclusion": "The frozen block type has ten rows and columns of blocks. Every selected level fixes the same internal size for all those blocks.",
+      "definitions": "Level is the subtype of natural numbers strictly above zero. Square assigns a square complex matrix with finite indices of that size to each pair of vertices.",
+      "dependencies": "The level type uses natural-number positivity, and the block type uses finite indices and complex matrices from Mathlib.",
+      "hypotheses": "The source works with finite complex matrices and positive levels for graph magic squares. The external dimension is the number of vertices.",
+      "nonvacuity": "The natural number one gives a level. Diagonal identity block arrays give members of the corresponding magic and permutation families.",
+      "quantifiers": "Every positive integer is an admissible internal size and both external positions range over the ten vertices.",
+      "scope_and_credit": "La Piana gives the block domain in Definitions Two dot One and Three dot One, and specifies positive graph levels in Definition Three dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the conditions specialize to nonnegative real scalar entries with all row and column sums equal to one.",
+      "clause": "positivity-and-magic-sums",
+      "conclusion": "Positivity and the two sums reproduce the source magic relations and are conjuncts of membership in the graph magic family.",
+      "definitions": "Positive semidefinite is the matrix predicate on the complex blocks. The one in each sum equality is the identity at the internal block size.",
+      "dependencies": "The block type supplies square matrices and the finite vertex index supplies the complete row and column sums.",
+      "hypotheses": "The array uses a single positive size shared by all blocks. The finite index sets range over the entire vertex type.",
+      "nonvacuity": "The diagonal identity block array satisfies both sums and has only positive semidefinite identity and zero blocks.",
+      "quantifiers": "All ordered vertex pairs index a positive semidefinite block. Each row and each column has its own full finite sum.",
+      "scope_and_credit": "The magic relations are from La Piana’s Definition Two dot One on page four. The graph relation adds a separate condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation applies to equal vertex indices as well as distinct ones and uses the same internal shape on both sides.",
+      "clause": "graph-adjacency-relation",
+      "conclusion": "The equality is the block form of commutation with the graph adjacency matrix acting by scalar identity blocks.",
+      "definitions": "The left side takes blocks in row i with column k adjacent to j. The right side takes blocks in column j with row k adjacent to i.",
+      "dependencies": "The finite filters use the Boolean Petersen adjacency and sum blocks of the same shape within each level.",
+      "hypotheses": "Petersen adjacency is symmetric, allowing the Lean filter on k adjacent to i to express adjacency from i to k.",
+      "nonvacuity": "For the diagonal identity block array each side is the identity exactly when the two external vertices are adjacent.",
+      "quantifiers": "For every ordered pair of external vertices the equation sums over all adjacent vertices of the specified column or row index.",
+      "scope_and_credit": "La Piana gives these exact neighbor sums immediately following Definition Three dot One on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix and the identity both satisfy both projection equations. At size one they give the scalar projection values.",
+      "clause": "permutation-block-projections",
+      "conclusion": "The two equations are exactly the orthogonal projection requirement for each complex matrix block.",
+      "definitions": "Permutation family membership requires graph magic membership plus block multiplication idempotence and conjugate transpose equality.",
+      "dependencies": "The definition uses the preceding magic family and ordinary square matrix product and conjugate transpose from Mathlib.",
+      "hypotheses": "All magic conditions remain in force for a graph quantum permutation matrix, including the adjacency condition.",
+      "nonvacuity": "At each level the diagonal identity block array is a graph quantum permutation matrix, so the generating family has members.",
+      "quantifiers": "For every positive level and every ordered vertex pair the corresponding block must be a self-adjoint idempotent.",
+      "scope_and_credit": "La Piana specifies the graph quantum permutation family in Definition Three dot Two. Schmidt’s result concerns commutation among its blocks for Petersen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One input with identity compression is included. A list of zero inputs cannot meet the normalization for a positive output size.",
+      "clause": "matrix-convex-compressions",
+      "conclusion": "Closure is required for the whole resulting block array at the specified output level, with the same compression family used at every external position.",
+      "definitions": "Each candidate family consists of Hermitian blocks. A compressor has rows of the associated input size and columns of the output size, and each output block is a sum of conjugated inputs.",
+      "dependencies": "The matrix products are dimensionally compatible through the dependent choice of each input size and the common output size.",
+      "hypotheses": "Every input must belong to the candidate family at its own size. The sum of adjoint times compressor must equal the identity at the output size.",
+      "nonvacuity": "At equal positive input and output sizes an identity compressor satisfies normalization and leaves any input unchanged.",
+      "quantifiers": "The definition quantifies over every finite nonempty number of inputs, all choices of positive input levels, all positive output levels and every admissible rectangular compression family.",
+      "scope_and_credit": "La Piana’s Definition Two dot Three on page five supplies the Hermitian ambient domain and normalized blockwise matrix combinations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same intersection applies at the scalar level and at all larger levels. No topological closure or size bound is imposed.",
+      "clause": "least-matrix-convex-family",
+      "conclusion": "The intersection contains all generators and inherits Hermitian block membership and normalized compression closure from every family in the intersection.",
+      "definitions": "The hull is defined levelwise as the intersection over all such containing families, implementing the least containing matrix convex family.",
+      "dependencies": "Hull membership uses the full matrix convexity predicate and the graph permutation family. It imposes no restriction to fixed-size compressions.",
+      "hypotheses": "Each candidate family must have Hermitian blocks, the prescribed closure, and include graph quantum permutation matrices at every level.",
+      "nonvacuity": "The family of Hermitian block arrays is a containing family, and each identity permutation array belongs to every family in the intersection.",
+      "quantifiers": "Membership quantifies over every graded family on the positive levels that meets both convexity and containment requirements.",
+      "scope_and_credit": "Definition Two dot Three on page five specifies the smallest matrix convex set. The paper poses the graph generation question for this hull.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusion applies at size one and every larger finite size, and allows equality at any particular level.",
+      "clause": "all-level-containment",
+      "conclusion": "The first conjunct places the hull inside the magic family at every level. This is the containment direction of the strict inclusion on page twenty.",
+      "definitions": "The sides are the convex hull of Petersen graph quantum permutation matrices and the Petersen graph quantum magic family, respectively.",
+      "dependencies": "Definition Two dot Three supplies the least-family condition. The graph magic family is matrix convex, as also stated in Corollary Three dot Twelve.",
+      "hypotheses": "Both sides use Definition Three dot Two with Petersen adjacency. The hull uses the matrix convexity definition at all input and output sizes.",
+      "nonvacuity": "Each level has at least the graph identity permutation. The graph magic relations persist under normalized blockwise combinations, so the containment direction is meaningful.",
+      "quantifiers": "For every positive internal size and every member of the hull at that size, membership in the magic family is required at the same size.",
+      "scope_and_credit": "The direction comes from La Piana’s strict inclusion display. The fixed Trureturing work records general containment as an auxiliary result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source places no minimum or maximum on the witness level beyond positivity. The claim permits equality at all other levels.",
+      "clause": "positive-level-separation",
+      "conclusion": "Together with all-level inclusion, existence of this witness is exactly proper inclusion for the two graded sets.",
+      "definitions": "The asserted square satisfies the Petersen magic conditions and is excluded from the entire matrix convex hull at that level.",
+      "dependencies": "The exclusion is against the least matrix convex family formed using all allowed finite compressions, including inputs with differing sizes.",
+      "hypotheses": "Only positivity of the internal size and magic-family membership are imposed on the witness before checking hull exclusion.",
+      "nonvacuity": "The square and hull domains are defined and populated. Exhibiting a separating member is the mathematical obligation of the conjecture.",
+      "quantifiers": "A single existential level and a single square at that level suffice. The same level and square are used in both membership tests.",
+      "scope_and_credit": "La Piana names Petersen in Section Four, subsection One. The separate fixed five-cycle result and Schmidt’s symmetry result have their own scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56091a7a5aaa5569e3455811518c9e56f8aec78a1832677c53447c131294daf3",
+  "repository": "lean4human/L4H-20261211-215747-8A2A-PetersenGraphQuantumBirkhoffVonNeumann",
+  "reviewer_operation": "site-review-7ltR4xmqiQB2lnT8UrIZlk8sBhad62HXNeMEkZCiNdk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the particular graph La Piana names in Section Four, subsection One, page twenty, within the given graph question on page three. The frozen assumptions preserve every needed definition from pages four, five, eight and nine. The Lean target includes the positive complex block domains, all magic and adjacency conditions, both projection equations, the full Hermitian matrix convexity criterion, the least hull, containment at all levels and a separating member at some positive level. These are the components of the strict containment specialization. The source records the cycle on four vertices as a proved case, and also records separately that Petersen has no quantum symmetry.",
+  "source_digest": "52a1538d1ee9ff7ab0a319dbe08547f7b5ef4c6c5f74bea8e36406e855b84d5d",
+  "target_id": "proposition"
+}
