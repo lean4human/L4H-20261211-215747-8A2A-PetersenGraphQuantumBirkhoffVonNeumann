@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Petersen graph has vertices $u_a,v_a$ indexed by $a\\in\\mathbb{Z}/5\\mathbb{Z}$ and undirected edges $u_au_{a+1}$, $u_av_a$, and $v_av_{a+2}$ for every $a$. Write $i\\sim j$ for adjacency.",
+      "id": "petersen-graph",
+      "lean_fragment": "  let adjacent (i j : Vertex) : Bool :=\n    if i.2 = j.2 then\n      let step : Fin 5 := if i.2 then 2 else 1\n      (i.1 + step == j.1) || (j.1 + step == i.1)\n    else\n      i.1 == j.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $s$, let $\\mathcal{M}^{(\\Gamma)}_s$ consist of the vertex-indexed block matrices $X=(X_{ij})$, with $X_{ij}\\in\\mathbb{C}^{s\\times s}$ positive semidefinite, satisfying for all vertices $i,j$",
+      "id": "positive-complex-levels",
+      "lean_fragment": "  let Vertex := Fin 5 × Bool\n  let Level := {s : ℕ // 0 < s}\n  let Square (s : Level) :=\n    Vertex → Vertex → Matrix (Fin s.val) (Fin s.val) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $s$, let $\\mathcal{M}^{(\\Gamma)}_s$ consist of the vertex-indexed block matrices $X=(X_{ij})$, with $X_{ij}\\in\\mathbb{C}^{s\\times s}$ positive semidefinite, satisfying for all vertices $i,j$\n$$\n\\sum_k X_{ik}=I_s,\\qquad\n\\sum_k X_{kj}=I_s,\\qquad\n\\sum_{k\\sim j}X_{ik}=\\sum_{k\\sim i}X_{kj}.\n$$",
+      "id": "positivity-and-magic-sums",
+      "lean_fragment": "      (∀ i j, (X i j).PosSemidef) ∧\n      (∀ i, ∑ k, X i k = 1) ∧\n      (∀ j, ∑ k, X k j = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k\\sim j}X_{ik}=\\sum_{k\\sim i}X_{kj}.",
+      "id": "graph-adjacency-relation",
+      "lean_fragment": "      (∀ i j,\n        ∑ k ∈ Finset.univ.filter (fun k => adjacent k j = true), X i k =\n        ∑ k ∈ Finset.univ.filter (fun k => adjacent k i = true), X k j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family $\\mathcal{P}^{(\\Gamma)}$ has at level $s$ precisely the members of $\\mathcal{M}^{(\\Gamma)}_s$ with $X_{ij}^{2}=X_{ij}=X_{ij}^{*}$ for every $i,j$.",
+      "id": "permutation-block-projections",
+      "lean_fragment": "  let permutations (s : Level) : Set (Square s) :=\n    {X | X ∈ magic s ∧ ∀ i j, X i j * X i j = X i j ∧ (X i j)ᴴ = X i j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graded family whose matrices have Hermitian blocks is matrix convex if it is closed under the following combinations. For every finite number $m\\ge 1$ of inputs, all positive input sizes $s_1,\\ldots,s_m$ and every positive output size $t$, choose inputs $X^{(\\ell)}$ from the corresponding family levels and matrices $V_\\ell\\in\\mathbb{C}^{s_\\ell\\times t}$ with $\\sum_{\\ell=1}^m V_\\ell^*V_\\ell=I_t$. Then the block matrix with entries $\\sum_{\\ell=1}^m V_\\ell^*X^{(\\ell)}_{ij}V_\\ell$ must belong to the family at level $t$.",
+      "id": "matrix-convex-compressions",
+      "lean_fragment": "  let matrixConvex (R : (s : Level) → Set (Square s)) : Prop :=\n    (∀ (s : Level) (X : Square s), X ∈ R s → ∀ i j, (X i j)ᴴ = X i j) ∧\n    (∀ (k : Level) (size : Fin k.val → Level)\n      (A : (l : Fin k.val) → Square (size l)),\n      (∀ l, A l ∈ R (size l)) →\n      ∀ (t : Level) (V : (l : Fin k.val) → Matrix (Fin (size l).val) (Fin t.val) ℂ),\n        (∑ l, (V l)ᴴ * V l) = 1 →\n        (fun i j => ∑ l, (V l)ᴴ * A l i j * V l) ∈ R t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix convex hull $\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})$ is the smallest such family containing $\\mathcal{P}^{(\\Gamma)}$ at every level.",
+      "id": "least-matrix-convex-family",
+      "lean_fragment": "  let hull (s : Level) : Set (Square s) :=\n    {X | ∀ R : (t : Level) → Set (Square t),\n      matrixConvex R → (∀ t, permutations t ⊆ R t) → X ∈ R s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Explicitly, for every internal size $s\\ge 1$ the level $\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s$ is contained in $\\mathcal{M}^{(\\Gamma)}_s$",
+      "id": "all-level-containment",
+      "lean_fragment": "  (∀ s : Level, hull s ⊆ magic s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for some internal size $s\\ge 1$ there exists $X\\in\\mathcal{M}^{(\\Gamma)}_s$ with $X\\notin\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s$.",
+      "id": "positive-level-separation",
+      "lean_fragment": "    (∃ (s : Level) (X : Square s), X ∈ magic s ∧ X ∉ hull s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-12ba5c02f5ce3148a75c0c612bd0858177b6af59",
+  "reading": {
+    "en": {
+      "contribution": "The target states containment at every positive internal size and asks whether some graph quantum magic square on the Petersen graph lies outside the entire matrix convex hull of its graph quantum permutation matrices. Both assertions are expressed for finite complex matrix blocks.",
+      "credit": "Francesca La Piana posed the given graph question and named the Petersen graph as a candidate. Simon Schmidt established that the Petersen graph has no quantum symmetry. La Piana gives the separation result for the cycle on four vertices.",
+      "motivation": "La Piana asked when graph quantum permutation matrices generate all graph quantum magic squares by matrix convex combinations. She named the Petersen graph as a candidate where generation fails, following her separating example on the cycle on four vertices.",
+      "statement": "Let $\\Gamma$ be the Petersen graph. Prove or disprove the conjecture\n$$\n\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)}) \\subsetneq \\mathcal{M}^{(\\Gamma)}.\n$$\nExplicitly, for every internal size $s\\ge 1$ the level $\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s$ is contained in $\\mathcal{M}^{(\\Gamma)}_s$, and for some internal size $s\\ge 1$ there exists $X\\in\\mathcal{M}^{(\\Gamma)}_s$ with $X\\notin\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s$.",
+      "title": "La Piana’s quantum Birkhoff–von Neumann conjecture for the Petersen graph"
+    },
+    "zh": {
+      "contribution": "形式化命题要求在每个正内部阶数上有凸包包含关系，并询问 Petersen 图上是否存在一个图量子幻方落在整个图量子置换矩阵族的矩阵凸包之外。两部分都使用有限维复矩阵块。",
+      "credit": "Francesca La Piana 提出给定图时的等式问题并点名 Petersen 图。Simon Schmidt 证明 Petersen 图没有量子对称性。La Piana 给出四阶循环图的分离结果。",
+      "motivation": "La Piana 在给出四阶循环图上的分离例子后，询问图量子置换矩阵的矩阵凸组合何时生成全部图量子幻方，并把 Petersen 图列为严格包含的候选。",
+      "statement": "设 $\\Gamma$ 为 Petersen 图。证明或否证以下猜想。\n$$\n\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)}) \\subsetneq \\mathcal{M}^{(\\Gamma)}.\n$$\n具体而言，对每个内部阶数 $s\\ge 1$，都有 $\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s\\subseteq\\mathcal{M}^{(\\Gamma)}_s$，并且存在某个内部阶数 $s\\ge 1$ 及一个 $X\\in\\mathcal{M}^{(\\Gamma)}_s$，使得 $X\\notin\\operatorname{mconv}(\\mathcal{P}^{(\\Gamma)})_s$。",
+      "title": "La Piana 关于 Petersen 图的量子 Birkhoff–von Neumann 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215747-8A2A-PetersenGraphQuantumBirkhoffVonNeumann",
+  "review_scope": {
+    "boundary_cases": "Internal size one is included along with all larger finite sizes. The graph definitions use positive sizes. An empty normalized combination cannot sum to an identity at a positive output size.",
+    "correspondence": {
+      "conclusion": "The matrix convex hull is contained in the graph magic square family at every positive level. Strictness asks for a graph quantum magic square outside that hull at one positive level.",
+      "correspondence": "The vertex type and adjacency encode the fixed graph. The magic and permutation predicates match the two source families. The matrix convex and hull predicates implement the finite normalized combinations and the least containing family. The final conjunction encodes graded strict inclusion.",
+      "definitions": "Definitions Two dot One and Two dot Three specify positive semidefinite blocks, the two identity sums, normalized matrix combinations and the least containing family. Definitions Three dot One and Three dot Two add the graph relation and the projection equations. The frozen encoding uses the outer and inner cycles and the spokes to specify the Petersen graph.",
+      "hypotheses": "The graph is fixed, all internal dimensions are positive integers, and all matrices have complex entries. The convexity quantifiers range over arbitrary finite nonempty input families, arbitrary positive sizes and rectangular compressions with Gram matrices summing to the output identity.",
+      "reviewer": "site-review-7ltR4xmqiQB2lnT8UrIZlk8sBhad62HXNeMEkZCiNdk",
+      "scope": "The target is the named Petersen specialization in the third arXiv version by Francesca La Piana. The same paper gives a separating witness for the cycle on four vertices. The fixed team result concerns the cycle on five vertices.",
+      "source_statement": "Question One dot Three on page three asks whether the hull equals all graph quantum magic squares for a given graph. Section Four, subsection One on page twenty names the Petersen graph in the discussion leading to the strict containment conjecture."
+    },
+    "dependencies": "The target uses Mathlib matrix operations, finite indexing, positive semidefiniteness and sets. The mathematical source uses Definitions Two dot One, Two dot Three, Three dot One and Three dot Two. Schmidt’s result is ancillary context on the permutation family.",
+    "domains": "Ten external vertices index both the rows and columns. Each positive integer size supplies the row and column index sets of complex square blocks. Rectangular compression matrices have the dimensions of their input and output levels.",
+    "nonvacuity": "At each positive size, the array with identity blocks at equal vertices and zero blocks elsewhere belongs to the permutation family and therefore to both families under comparison. A single input with the identity compression is allowed.",
+    "preparer": "site-publication-12ba5c02f5ce3148a75c0c612bd0858177b6af59",
+    "reviewer": "site-review-7ltR4xmqiQB2lnT8UrIZlk8sBhad62HXNeMEkZCiNdk",
+    "source_sha256": "52a1538d1ee9ff7ab0a319dbe08547f7b5ef4c6c5f74bea8e36406e855b84d5d",
+    "target_digest": "187bb53b5b54c6145790c4d6dc65914b205fda7bae2fad7188e4f7c92dc1f29c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesca La Piana"
+    ],
+    "locator": "Section Four, subsection One, page twenty, where the Petersen graph is named in the discussion of Question One dot Three on page three.",
+    "path": "README.md",
+    "prior_credit": "Francesca La Piana posed the graph question and named the Petersen graph as a candidate. Simon Schmidt proved that the Petersen graph has no quantum symmetry.",
+    "revision": "12ba5c02f5ce3148a75c0c612bd0858177b6af59",
+    "sha256": "52a1538d1ee9ff7ab0a319dbe08547f7b5ef4c6c5f74bea8e36406e855b84d5d"
+  },
+  "source_digest": "52a1538d1ee9ff7ab0a319dbe08547f7b5ef4c6c5f74bea8e36406e855b84d5d",
+  "sources": {
+    "README.md": {
+      "sha256": "52a1538d1ee9ff7ab0a319dbe08547f7b5ef4c6c5f74bea8e36406e855b84d5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let Vertex := Fin 5 × Bool\n  let Level := {s : ℕ // 0 < s}\n  let Square (s : Level) :=\n    Vertex → Vertex → Matrix (Fin s.val) (Fin s.val) ℂ\n  let adjacent (i j : Vertex) : Bool :=\n    if i.2 = j.2 then\n      let step : Fin 5 := if i.2 then 2 else 1\n      (i.1 + step == j.1) || (j.1 + step == i.1)\n    else\n      i.1 == j.1\n  let magic (s : Level) : Set (Square s) :=\n    {X |\n      (∀ i j, (X i j).PosSemidef) ∧\n      (∀ i, ∑ k, X i k = 1) ∧\n      (∀ j, ∑ k, X k j = 1) ∧\n      (∀ i j,\n        ∑ k ∈ Finset.univ.filter (fun k => adjacent k j = true), X i k =\n        ∑ k ∈ Finset.univ.filter (fun k => adjacent k i = true), X k j)}\n  let permutations (s : Level) : Set (Square s) :=\n    {X | X ∈ magic s ∧ ∀ i j, X i j * X i j = X i j ∧ (X i j)ᴴ = X i j}\n  let matrixConvex (R : (s : Level) → Set (Square s)) : Prop :=\n    (∀ (s : Level) (X : Square s), X ∈ R s → ∀ i j, (X i j)ᴴ = X i j) ∧\n    (∀ (k : Level) (size : Fin k.val → Level)\n      (A : (l : Fin k.val) → Square (size l)),\n      (∀ l, A l ∈ R (size l)) →\n      ∀ (t : Level) (V : (l : Fin k.val) → Matrix (Fin (size l).val) (Fin t.val) ℂ),\n        (∑ l, (V l)ᴴ * V l) = 1 →\n        (fun i j => ∑ l, (V l)ᴴ * A l i j * V l) ∈ R t)\n  let hull (s : Level) : Set (Square s) :=\n    {X | ∀ R : (t : Level) → Set (Square t),\n      matrixConvex R → (∀ t, permutations t ⊆ R t) → X ∈ R s}\n  (∀ s : Level, hull s ⊆ magic s) ∧\n    (∃ (s : Level) (X : Square s), X ∈ magic s ∧ X ∉ hull s)\n",
+    "state": "preparing",
+    "target_digest": "187bb53b5b54c6145790c4d6dc65914b205fda7bae2fad7188e4f7c92dc1f29c"
+  },
+  "target_id": "proposition"
+}
