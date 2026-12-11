@@ -24,6 +24,30 @@
           "value": "判定 Petersen 图的每个图量子幻方能否由该图的图量子置换矩阵作矩阵凸组合得到。"
         }
       },
+      "review": {
+        "boundary_cases": "Internal size one is included along with all larger finite sizes. The graph definitions use positive sizes. An empty normalized combination cannot sum to an identity at a positive output size.",
+        "correspondence": {
+          "conclusion": "The matrix convex hull is contained in the graph magic square family at every positive level. Strictness asks for a graph quantum magic square outside that hull at one positive level.",
+          "correspondence": "The vertex type and adjacency encode the fixed graph. The magic and permutation predicates match the two source families. The matrix convex and hull predicates implement the finite normalized combinations and the least containing family. The final conjunction encodes graded strict inclusion.",
+          "definitions": "Definitions Two dot One and Two dot Three specify positive semidefinite blocks, the two identity sums, normalized matrix combinations and the least containing family. Definitions Three dot One and Three dot Two add the graph relation and the projection equations. The frozen encoding uses the outer and inner cycles and the spokes to specify the Petersen graph.",
+          "hypotheses": "The graph is fixed, all internal dimensions are positive integers, and all matrices have complex entries. The convexity quantifiers range over arbitrary finite nonempty input families, arbitrary positive sizes and rectangular compressions with Gram matrices summing to the output identity.",
+          "reviewer": "site-review-7ltR4xmqiQB2lnT8UrIZlk8sBhad62HXNeMEkZCiNdk",
+          "scope": "The target is the named Petersen specialization in the third arXiv version by Francesca La Piana. The same paper gives a separating witness for the cycle on four vertices. The fixed team result concerns the cycle on five vertices.",
+          "source_statement": "Question One dot Three on page three asks whether the hull equals all graph quantum magic squares for a given graph. Section Four, subsection One on page twenty names the Petersen graph in the discussion leading to the strict containment conjecture."
+        },
+        "dependencies": "The target uses Mathlib matrix operations, finite indexing, positive semidefiniteness and sets. The mathematical source uses Definitions Two dot One, Two dot Three, Three dot One and Three dot Two. Schmidt’s result is ancillary context on the permutation family.",
+        "domains": "Ten external vertices index both the rows and columns. Each positive integer size supplies the row and column index sets of complex square blocks. Rectangular compression matrices have the dimensions of their input and output levels.",
+        "evidence": {
+          "audit_sha256": "5ca52b0bc3ec6571102e1e469428482a15a2a9aac96fd7310cb7e7ef76b3fddb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56091a7a5aaa5569e3455811518c9e56f8aec78a1832677c53447c131294daf3"
+        },
+        "nonvacuity": "At each positive size, the array with identity blocks at equal vertices and zero blocks elsewhere belongs to the permutation family and therefore to both families under comparison. A single input with the identity compression is allowed.",
+        "preparer": "site-publication-12ba5c02f5ce3148a75c0c612bd0858177b6af59",
+        "reviewer": "site-review-7ltR4xmqiQB2lnT8UrIZlk8sBhad62HXNeMEkZCiNdk",
+        "source_sha256": "52a1538d1ee9ff7ab0a319dbe08547f7b5ef4c6c5f74bea8e36406e855b84d5d",
+        "target_digest": "187bb53b5b54c6145790c4d6dc65914b205fda7bae2fad7188e4f7c92dc1f29c"
+      },
       "source": {
         "authors": [
           "Francesca La Piana"
@@ -34,7 +58,7 @@
         "revision": "12ba5c02f5ce3148a75c0c612bd0858177b6af59",
         "sha256": "52a1538d1ee9ff7ab0a319dbe08547f7b5ef4c6c5f74bea8e36406e855b84d5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "187bb53b5b54c6145790c4d6dc65914b205fda7bae2fad7188e4f7c92dc1f29c"
     }
   }
